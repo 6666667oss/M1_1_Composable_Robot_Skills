@@ -109,25 +109,25 @@ def main() -> None:
         )
         cup = RigidObjectCfg(
             prim_path="{ENV_REGEX_NS}/Cup",
-            spawn=sim_utils.UsdFileCfg(usd_path=str(cup_usd)),
+            spawn=sim_utils.UsdFileCfg(usd_path=str(cup_usd), activate_contact_sensors=True),
             init_state=RigidObjectCfg.InitialStateCfg(pos=(0.0, 0.0, cup_init_z)),
         )
         rig = ArticulationCfg(
             prim_path="{ENV_REGEX_NS}/Rig",
-            spawn=sim_utils.UsdFileCfg(usd_path=str(rig_usd)),
+            spawn=sim_utils.UsdFileCfg(usd_path=str(rig_usd), activate_contact_sensors=True),
             init_state=ArticulationCfg.InitialStateCfg(pos=(0.0, 0.0, 0.0)),
             actuators={
                 "carriage": ImplicitActuatorCfg(
                     joint_names_expr=["slide_.*", "yaw_z", "pitch_y"],
                     stiffness=40000.0,
                     damping=1200.0,
-                    effort_limit_sim=5000.0,
+                    joint_effort_limit=5000.0,
                 ),
                 "jaws": ImplicitActuatorCfg(
                     joint_names_expr=["jaw_.*"],
                     stiffness=2000.0,
                     damping=40.0,
-                    effort_limit_sim=float(args_cli.grip_force),
+                    joint_effort_limit=float(args_cli.grip_force),
                 ),
             },
         )
@@ -170,11 +170,15 @@ def main() -> None:
         is_handle = (cell_ids == 0) | (cell_ids == 1)
         is_version_c = (cell_ids == 0) | (cell_ids == 2)
 
-        # Grasp centers in cup frame
-        grasp_z_w = cup_init_z + min(args_cli.grasp_z_offset, 0.35 * cup_h)
+        # Grasp centers in cup frame:
+        #   Handle A: safely inside handle vertical bar (never hits top strut on short cups!)
+        #   Body B:   upper-mid cup wall cleanly above bottom-weighted CoM
+        handle_hh = min(float(spec["handle_clear_height_m"]), cup_h - 2.0 * float(spec["handle_bar_thickness_m"]) - 0.012)
+        handle_grasp_z = cup_init_z + 0.004 + min(args_cli.grasp_z_offset, 0.30 * handle_hh)
+        body_grasp_z = cup_init_z + min(args_cli.grasp_z_offset, 0.32 * cup_h)
         init_rig_x = torch.where(is_handle, torch.full((num_envs,), handle_bar_x, device=device), torch.zeros(num_envs, device=device))
         init_rig_y = torch.zeros(num_envs, device=device)
-        init_rig_z = torch.full((num_envs,), grasp_z_w, device=device)
+        init_rig_z = torch.where(is_handle, torch.full((num_envs,), handle_grasp_z, device=device), torch.full((num_envs,), body_grasp_z, device=device))
         init_yaw = torch.where(is_handle, torch.zeros(num_envs, device=device), torch.full((num_envs,), 0.5 * math.pi, device=device))
 
         # Open pad gap slightly wider than handle bar or cup diameter before clamping
@@ -194,8 +198,8 @@ def main() -> None:
         cup_pose = cup.data.default_root_pose.torch.clone()
         cup_pose[:, :3] = env_origins + torch.tensor([0.0, 0.0, cup_init_z], device=device)
         cup_vel = torch.zeros_like(cup.data.default_root_vel.torch)
-        cup.write_root_pose_to_sim_index(cup_pose)
-        cup.write_root_velocity_to_sim_index(cup_vel)
+        cup.write_root_pose_to_sim_index(root_pose=cup_pose)
+        cup.write_root_velocity_to_sim_index(root_velocity=cup_vel)
 
         q_init = torch.zeros((num_envs, len(jnames)), device=device)
         q_init[:, idx["slide_x"]] = init_rig_x
@@ -234,8 +238,8 @@ def main() -> None:
             t = step * sim_dt
             if t < t_close_hold:
                 # Hold cup stationary ONLY while finger pads close from open_gap onto surface
-                cup.write_root_pose_to_sim_index(cup_pose)
-                cup.write_root_velocity_to_sim_index(cup_vel)
+                cup.write_root_pose_to_sim_index(root_pose=cup_pose)
+                cup.write_root_velocity_to_sim_index(root_velocity=cup_vel)
             elif t >= t_free_hold:
                 # Record settled reference relative offset right after 0.30s pure gravity hold
                 if ref_rel_pos is None:

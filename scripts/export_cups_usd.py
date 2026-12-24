@@ -31,6 +31,9 @@ def main() -> None:
         args.assets_root / "rigs/parallel_jaw_rig.usd",
         pad_friction=args.pad_friction,
         torsional_patch_radius_m=args.torsional_patch_radius_m,
+        pad_height_z_m=0.016,
+        pad_width_perp_m=0.012,
+        pad_thickness_m=0.008,
     )
     print(f"[OK] Exported {n_cups} multi-part convex cup USDs under {args.assets_root}")
     print(f"[OK] Exported parallel-jaw test rig USD: {rig_usd}")

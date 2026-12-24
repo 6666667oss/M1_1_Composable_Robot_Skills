@@ -11,13 +11,13 @@
 1. **🔴 一级雷达（最高危撞车监测）**：
    - 独立学习神经技能的零样本组合、物理交接兼容性/启动边界预测、同名策略换版排序反转、独立物理干预测试（skill chaining / handoff compatibility / composable skills / initiation set learning / boundary-aware policy）；
    - 灵巧手部分手指资源释放与接触所有权、支持域门控悲观路由、RUA 物理诊断与无退化热插拔扩库；
-   - 重点竞品后续更新与同赛道新作：`Foresight Residual RL (2607.16506)`、`RoboCombine (2610.15425)`、`Boundary-Aware Policy Learning (2611.32238)`、`3D Skill Envelopes (2611.32245)`、`HANDFUL (2604.25126)`、`DexCompose (2606.28323)`、`BiCompoDiff (2607.21341)`、`PSI (2602.13197)`、`COHERE (2612.27471)`、`Emerge-Harness / Skill4Harness (2612.22178)`、`BATON (2608.16889)`、`RoboAware (2610.11480)`、`RouterVLA`、`RoboHarness`、`SAKI (2609.36031)`、`Video2Skill (2609.36691)`、`BeyondContact (2612.08389)`、`KnowDemo`、`Human2Any (2606.28813)`、`LUCID (2606.11628)`、`Safe Policy Improvement From Abstracted Observations (2612.34767)`。
+   - 重点竞品后续更新与同赛道新作：`RoboWeave (2612.38929)`、`LongRua-Mech (2612.36158)`、`WorldRUA (2612.38306)`、`RUA-Arena (2612.37516)`、`Robo-Pi (2612.38661)`、`CrossFunGrasp (2612.38805)`、`Foresight Residual RL (2607.16506)`、`RoboCombine (2610.15425)`、`Boundary-Aware Policy Learning (2611.32238)`、`3D Skill Envelopes (2611.32245)`、`HANDFUL (2604.25126)`、`DexCompose (2606.28323)`、`BiCompoDiff (2607.21341)`、`PSI (2602.13197)`、`COHERE (2612.27471)`、`Emerge-Harness / Skill4Harness (2612.22178)`、`BATON (2608.16889)`、`RoboAware (2610.11480)`、`RouterVLA`、`RoboHarness`、`SAKI (2609.36031)`、`Video2Skill (2609.36691)`、`BeyondContact (2612.08389)`、`KnowDemo`、`Human2Any (2606.28813)`、`LUCID (2606.11628)`、`Safe Policy Improvement From Abstracted Observations (2612.34767)`。
 2. **🟠 二级雷达（人类视频迁移、在手感知与工程加速栈）**：
-   - 人类/第一视角视频到机器人操作策略（`video_to_data`、`PriDex (2611.21908)`、`DexImit (2602.10105)`、`CARD`、`EgoScale (2602.16710)`、`TATE`、`AcrossDEX`）；
-   - 遮挡下在手 6D 跟踪 / 接触模式估计 / 视触融合（如 `KineFuse (2607.14842)`、`NoContactNoWorries (2606.24450)`、`FoundationPose` 后续）；
-   - Isaac Lab v3.x / PhysX 6.x `ContactSensor` 更新、3D 视觉 Flow Matching（如 `3D FlowMatch Actor`）、双臂柔顺控制/内力检测、快速 3D/铰接物体扫描资产工具（如 `RORA`、`GRAIL`）。
+   - 人类/第一视角视频到机器人操作策略（`Touch-AoE / FeelFormer (2612.37032)`、`Ego2Dex (2612.39252)`、`Keep-In-Touch / KIT (2612.37691)`、`DexWLA (2612.35449)`、`video_to_data`、`PriDex (2611.21908)`、`DexImit (2602.10105)`、`CARD`、`EgoScale (2602.16710)`、`TATE`、`AcrossDEX`）；
+   - 遮挡下在手 6D 跟踪 / 接触模式估计 / 视触 Flow Matching（`TacSpace (2612.39639)`、`DexDual (2612.36161)`、`Predicting What Matters (2612.38688)`、`KineFuse (2607.14842)`、`NoContactNoWorries (2606.24450)`、`FoundationPose` 后续）；
+   - Isaac Lab v3.x / PhysX 6.x `ContactSensor` 更新、可微一阶 RL（`DashFORL (2612.39249)`）、3D 视觉 Flow Matching（`3D FlowMatch Actor`）、双臂柔顺控制/内力检测、快速 3D/铰接物体扫描资产工具（`RORA`、`GRAIL`）。
 3. **🟡 三级雷达（2027 下半年接口预留线）**：
-   - 生成式 SMPL-X、4D 人-物交互生成（4D HOI）、手物遮挡补全、构型条件化人体交互生成（如 `WHOLE (2602.22209)`、`ArtHOI (2603.04338)`、`GenHOI` 及浙大等头部团队新作）。
+   - 生成式 SMPL-X、4D 人-物交互生成（4D HOI）、物理正则化与手物遮挡补全、构型条件化人体交互生成（`PB-HOI (2612.35608)`、`WHOLE (2602.22209)`、`ArtHOI (2603.04338)`、`GenHOI` 及浙大等头部团队新作）。
 4. **🔵 四级雷达（前沿基础模型冲击监测）**：
    - OpenAI（`GPT-Ada` / `GPT-6.3 Astra` / `Skydive`）、Anthropic（`Claude Opus 5.6` / `RoboDojo` / `Claude 3D Builds`）、NVIDIA（`GR00T` / Isaac）、Physical Intelligence（`π` 系列）、Google DeepMind 在机器人控制、实时 API、3D 物理构建与具身基准上的官方发布或重要实测。
 

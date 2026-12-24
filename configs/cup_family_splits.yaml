@@ -16,8 +16,8 @@ parameter_bounds:
   handle_clear_height_m: [0.042, 0.068]
   handle_clear_width_m: [0.025, 0.055]  # Real metric handle opening (critical: never normalize away!)
   handle_bar_thickness_m: [0.010, 0.016]
-  mass_kg: [0.12, 0.35]                 # Includes controlled rigid ballast for directional wrench tests
-  com_z_offset_m: [-0.018, 0.010]       # Relative to geometric body center
+  mass_kg: [0.18, 0.36]                 # Includes controlled rigid ballast (weighted measuring cup base)
+  com_z_offset_m: [-0.024, -0.010]      # Real measuring cups have heavier base/contents -> CoM below geometric center
   friction_coeff: [0.45, 0.80]
   spout_azimuth_deg: [180.0]            # Opposite to handle (+X -> spout at -X for natural Y-axis tip)
 
