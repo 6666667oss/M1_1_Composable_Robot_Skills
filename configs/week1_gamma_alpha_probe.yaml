@@ -1,0 +1,65 @@
+# Week 1 (2026.12.23 - 12.28) Physics & Directional Wrench Probe Configuration
+# Decision Gate on 2026.12.26:
+#   If Scheme γ yields a clean common feasible window across >= 6/8 blind cups -> γ becomes single-arm flagship!
+#   Otherwise -> Scheme α (same-station caddy vs hook) immediately takes over single-arm flagship.
+
+sim_physics:
+  dt_s: 0.005                  # 200 Hz physics step (avoid coarse-step artificial torsional damping!)
+  substeps: 2
+  contact_sensor_track_points: true
+  # Sensitivity sweep to confirm reversal is real physics, NOT a zero-friction simulation hack:
+  torsional_patch_radius_sweep_m: [0.007, 0.009, 0.012]
+  friction_sweep: [0.50, 0.60, 0.70]
+
+predecessors:
+  grasp_handle_A:
+    region: "handle_bar"
+    clamp_axis_in_obj: [1.0, 0.0, 0.0]   # Clamping across handle thickness/vertical bar (or Z/X depending on bar)
+    grasp_height_rel_center_m: 0.012     # Slightly above CoM -> creates lever arm h_A to CoM
+    nominal_grip_force_n: 20.0
+    patch_radius_m: 0.0085
+  grasp_body_B:
+    region: "body_wall"
+    clamp_axis_in_obj: [0.0, 1.0, 0.0]   # Opposing pads on +Y/-Y body wall, leaving handle (+X) & spout (-X) free
+    grasp_height_rel_center_m: 0.018     # Grasp near upper-mid wall (slightly above CoM)
+    nominal_grip_force_n: 20.0
+    patch_radius_m: 0.0095
+
+scheme_gamma_single_arm:
+  # ANALYTICAL PRECHECK FINDING (2026-12-23):
+  #   - Pure move-vs-tip (gamma_move_tip) has a narrow window across cup masses because static tilt
+  #     gravity torque m*g*h*sin(theta) dominates rotational inertia I_y*alpha_y by 3-4x.
+  #   - Orthogonal L-path timing (gamma_xy: IDENTICAL upright L-path move +X -> move +Y -> gentle tip,
+  #     swapping ONLY fast-X/slow-Y vs slow-X/fast-Y!) gives >200-300% margin separation on 6-8/8 blind cups
+  #     with realistic friction (0.52-0.68) and zero hacks! Static SDF+IK (B5) is 100% blind to both.
+  recommended_variant: "gamma_xy"
+  path_dx_m: 0.24
+  path_dy_m: 0.24
+  tip_angle_deg: 50.0
+  total_duration_s: 2.4
+  gamma_xy_versions:
+    version_C_fast_X_slow_Y:
+      x_duration_s: 0.36       # Fast +X -> challenges Body B (n_B=e_y), zero axial twist on Handle A (n_A=e_x)
+      y_duration_s: 1.24       # Gentle +Y -> safe for Handle A
+      gentle_tip_duration_s: 0.80
+    version_D_slow_X_fast_Y:
+      x_duration_s: 1.24       # Gentle +X -> safe for Body B
+      y_duration_s: 0.36       # Fast +Y -> challenges Handle A (n_A=e_x), zero axial twist on Body B (n_B=e_y)
+      gentle_tip_duration_s: 0.80
+  # Sweep grid for 12.24-12.26 Isaac Lab window verification
+  sweep_grid:
+    fast_move_accel_mps2: [4.5, 5.5, 6.5, 7.5]
+    fast_tip_ang_accel_radps2: [8.0, 12.0, 16.0, 20.0]
+    grip_force_n: [10.0, 12.0, 15.0, 18.0]
+
+scheme_alpha_fallback:
+  # Single unified storage_station where BOTH caddy recess and mug hook coexist simultaneously
+  station_pos_w: [0.55, 0.15, 0.0]
+  caddy_recess_radial_clearance_m: 0.006   # Tight enough that body-grasp fingers collide with caddy rim
+  hook_peg_diameter_m: 0.014               # Handle must be free to loop over peg
+
+bimanual_handover_probe:
+  # Same left-arm predecessors A (handle) vs B (body)
+  # Right-arm versions: C_H (receive handle) vs D_B (receive body)
+  release_delay_sweep_s: [-0.15, -0.05, 0.0, 0.10, 0.25, 0.60]  # Non-geometric timing counterfactual!
+  receiver_stiffness_scale_sweep: [0.3, 0.7, 1.0, 1.8]

@@ -1,0 +1,38 @@
+# Secrets and credentials (never commit)
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.*
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Generated simulation assets & logs (regenerate via scripts/ or store in cluster storage)
+assets/generated_cups/
+outputs/
+logs/
+wandb/
+*.usd
+*.usda
+*.usdc
+*.pt
+*.pth
+*.ckpt
+*.mp4
+*.mcap
+*.h5
+*.npz

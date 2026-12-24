@@ -1,0 +1,23 @@
+# Hardware-Agnostic Placeholder Config (Phase 2: Multi-Finger Dexterous Hand on Right Quick-Change Mount)
+# Swap in Allegro / Leap / Inspire / Sharpa / Shadow URDF once real hand model is chosen.
+
+embodiment_id: "dexterous_hand_v1"
+embodiment_type: "multi_finger_dexterous"
+arm_count: 1
+is_placeholder: true
+reference_sim_robot: "arm_plus_5finger_hand_placeholder"
+
+palm_link: "dex_palm"
+finger_groups:
+  - {id: "thumb", default_role: "opposing_resource", dof: 4, tip_link: "thumb_tip", max_force_n: 12.0}
+  - {id: "index", default_role: "precision_contact_resource", dof: 4, tip_link: "index_tip", max_force_n: 10.0}
+  - {id: "middle", default_role: "supporting_resource", dof: 4, tip_link: "middle_tip", max_force_n: 10.0}
+  - {id: "ring", default_role: "supporting_resource", dof: 4, tip_link: "ring_tip", max_force_n: 8.0}
+  - {id: "pinky", default_role: "releasable_resource", dof: 4, tip_link: "pinky_tip", max_force_n: 6.0}
+
+retention_test_defaults:
+  # Independent partial-resource release stability probe R_retain(A | ξ)
+  candidate_release_subsets: [["index"], ["pinky"], ["ring", "pinky"], ["index", "middle"]]
+  hold_verification_duration_s: 0.5
+  max_allowed_slip_m: 0.008
+  max_allowed_tilt_deg: 6.0

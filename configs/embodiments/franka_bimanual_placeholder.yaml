@@ -1,0 +1,44 @@
+# Hardware-Agnostic Embodiment Placeholder Config (Bimanual Dual Parallel Jaw)
+# Mirrors the unified lab workstation topology: Left parallel jaw + Right quick-change parallel jaw
+
+embodiment_id: "bimanual_parallel_v1"
+embodiment_type: "bimanual_parallel_jaw"
+arm_count: 2
+is_placeholder: true
+reference_sim_robot: "dual_franka_fr3"
+
+base_spacing_y_m: 0.72
+workspace_handoff_center_w: [0.50, 0.00, 0.32]
+
+arms:
+  - name: "left_arm"
+    base_pos_w: [0.0, 0.36, 0.0]
+    dof: 7
+    ee_link: "left_panda_hand"
+    tcp_offset_m: [0.0, 0.0, 0.103]
+    gripper:
+      name: "left_jaw"
+      max_opening_m: 0.080
+      nominal_grip_force_n: 22.0
+      pad_contact_patch_radius_m: 0.009
+      pad_friction_coeff: 0.60
+  - name: "right_arm"
+    base_pos_w: [0.0, -0.36, 0.0]
+    dof: 7
+    ee_link: "right_panda_hand"
+    tcp_offset_m: [0.0, 0.0, 0.103]
+    quick_change_mount: true
+    gripper:
+      name: "right_jaw"
+      max_opening_m: 0.080
+      nominal_grip_force_n: 22.0
+      pad_contact_patch_radius_m: 0.009
+      pad_friction_coeff: 0.60
+
+handoff_protocol_defaults:
+  protocol_id: "bimanual_load_transfer_v1"
+  load_transfer_force_threshold_n: 1.5
+  receiver_stable_dwell_s: 0.15
+  nominal_release_delay_s: 0.10
+  retreat_distance_m: 0.12
+  timeout_s: 3.0

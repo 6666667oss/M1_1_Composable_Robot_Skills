@@ -1,0 +1,37 @@
+# Hardware-Agnostic Embodiment Placeholder Config (Single-Arm Parallel Jaw)
+# Swap asset_usd / urdf_path & kinematic limits once lab physical robot model is finalized!
+
+embodiment_id: "single_arm_parallel_v1"
+embodiment_type: "parallel_jaw"
+arm_count: 1
+is_placeholder: true
+reference_sim_robot: "franka_fr3_panda"
+
+arms:
+  - name: "arm_0"
+    dof: 7
+    ee_link: "panda_hand"
+    tcp_offset_m: [0.0, 0.0, 0.103]
+    max_payload_kg: 3.0
+    max_ee_lin_accel_mps2: 6.0
+    max_ee_ang_accel_radps2: 12.0
+
+gripper:
+  name: "jaw_0"
+  type: "parallel_jaw"
+  finger_links: ["panda_leftfinger", "panda_rightfinger"]
+  max_opening_m: 0.080
+  max_grip_force_n: 40.0
+  nominal_grip_force_n: 22.0
+  pad_contact_patch_radius_m: 0.009     # Effective soft-finger patch radius for torsional friction model
+  pad_friction_coeff: 0.60
+  finger_width_m: 0.018
+  finger_thickness_m: 0.012
+
+collision_capsules_approx:
+  # Used for fast near-field 3D swept occupancy Ω^r(u, τ) in MVV-Sim
+  - {link: "panda_leftfinger", radius_m: 0.010, length_m: 0.045}
+  - {link: "panda_rightfinger", radius_m: 0.010, length_m: 0.045}
+  - {link: "panda_hand", radius_m: 0.045, length_m: 0.110}
+  - {link: "panda_link7", radius_m: 0.048, length_m: 0.120}
+  - {link: "panda_link6", radius_m: 0.052, length_m: 0.140}
